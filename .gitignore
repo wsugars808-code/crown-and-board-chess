@@ -1,0 +1,6 @@
+node_modules/
+dist/
+.firebaserc
+.gcloudignore
+*.log
+.DS_Store

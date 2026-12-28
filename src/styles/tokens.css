@@ -1,0 +1,158 @@
+/* Crown & Board — Editorial Tabletop Design Tokens */
+
+:root {
+  color-scheme: light dark;
+
+  /* Typography */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Helvetica, Arial, sans-serif;
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua',
+    Georgia, serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'Cascadia Code',
+    'Segoe UI Mono', Menlo, Consolas, monospace;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* Transitions */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-fast: 140ms var(--ease-out);
+  --transition-base: 220ms var(--ease-out);
+
+  /* Light Palette — Warm Alabaster & Forest Tabletop */
+  --bg-page: #f6f4ef;
+  --bg-surface: #ffffff;
+  --bg-surface-subtle: #ede9e0;
+  --bg-surface-hover: #e3ded2;
+  --bg-modal-backdrop: rgba(24, 22, 18, 0.48);
+
+  --border-subtle: rgba(28, 27, 24, 0.09);
+  --border-strong: rgba(28, 27, 24, 0.18);
+
+  --text-primary: #1c1b18;
+  --text-secondary: #5c574d;
+  --text-muted: #8a8477;
+
+  --accent-primary: #2d5a3c;
+  --accent-primary-hover: #23472f;
+  --accent-primary-soft: rgba(45, 90, 60, 0.11);
+  --accent-primary-text: #ffffff;
+
+  --accent-warm: #a86c1f;
+  --accent-warm-soft: rgba(168, 108, 31, 0.13);
+
+  --danger: #b83c35;
+  --danger-hover: #9e302a;
+  --danger-soft: rgba(184, 60, 53, 0.11);
+
+  --clock-active-bg: #1c1b18;
+  --clock-active-text: #f6f4ef;
+  --clock-idle-bg: #ebe7de;
+  --clock-idle-text: #5c574d;
+  --clock-low-bg: #b83c35;
+  --clock-low-text: #ffffff;
+
+  --shadow-sm: 0 1px 2px rgba(28, 27, 24, 0.05);
+  --shadow-md: 0 6px 20px rgba(28, 27, 24, 0.08),
+    0 1px 3px rgba(28, 27, 24, 0.05);
+  --shadow-lg: 0 18px 48px rgba(20, 18, 14, 0.18),
+    0 4px 12px rgba(20, 18, 14, 0.08);
+  --focus-ring: 0 0 0 2.5px rgba(45, 90, 60, 0.42);
+}
+
+/* System Dark Preference (when not explicitly overridden to light) */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg-page: #141517;
+    --bg-surface: #1d1f23;
+    --bg-surface-subtle: #26292f;
+    --bg-surface-hover: #30343c;
+    --bg-modal-backdrop: rgba(6, 7, 9, 0.72);
+
+    --border-subtle: rgba(242, 239, 233, 0.09);
+    --border-strong: rgba(242, 239, 233, 0.18);
+
+    --text-primary: #f2efe9;
+    --text-secondary: #a8a398;
+    --text-muted: #767168;
+
+    --accent-primary: #4b8a62;
+    --accent-primary-hover: #589c71;
+    --accent-primary-soft: rgba(75, 138, 98, 0.18);
+    --accent-primary-text: #ffffff;
+
+    --accent-warm: #d9a04d;
+    --accent-warm-soft: rgba(217, 160, 77, 0.16);
+
+    --danger: #e05b52;
+    --danger-hover: #ea6c63;
+    --danger-soft: rgba(224, 91, 82, 0.16);
+
+    --clock-active-bg: #f2efe9;
+    --clock-active-text: #141517;
+    --clock-idle-bg: #26292f;
+    --clock-idle-text: #a8a398;
+    --clock-low-bg: #c9443c;
+    --clock-low-text: #ffffff;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.34),
+      0 2px 6px rgba(0, 0, 0, 0.22);
+    --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.56),
+      0 6px 16px rgba(0, 0, 0, 0.36);
+    --focus-ring: 0 0 0 2.5px rgba(75, 138, 98, 0.5);
+  }
+}
+
+/* Explicit Dark Override */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --bg-page: #141517;
+  --bg-surface: #1d1f23;
+  --bg-surface-subtle: #26292f;
+  --bg-surface-hover: #30343c;
+  --bg-modal-backdrop: rgba(6, 7, 9, 0.72);
+
+  --border-subtle: rgba(242, 239, 233, 0.09);
+  --border-strong: rgba(242, 239, 233, 0.18);
+
+  --text-primary: #f2efe9;
+  --text-secondary: #a8a398;
+  --text-muted: #767168;
+
+  --accent-primary: #4b8a62;
+  --accent-primary-hover: #589c71;
+  --accent-primary-soft: rgba(75, 138, 98, 0.18);
+  --accent-primary-text: #ffffff;
+
+  --accent-warm: #d9a04d;
+  --accent-warm-soft: rgba(217, 160, 77, 0.16);
+
+  --danger: #e05b52;
+  --danger-hover: #ea6c63;
+  --danger-soft: rgba(224, 91, 82, 0.16);
+
+  --clock-active-bg: #f2efe9;
+  --clock-active-text: #141517;
+  --clock-idle-bg: #26292f;
+  --clock-idle-text: #a8a398;
+  --clock-low-bg: #c9443c;
+  --clock-low-text: #ffffff;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.34),
+    0 2px 6px rgba(0, 0, 0, 0.22);
+  --shadow-lg: 0 24px 56px rgba(0, 0, 0, 0.56),
+    0 6px 16px rgba(0, 0, 0, 0.36);
+  --focus-ring: 0 0 0 2.5px rgba(75, 138, 98, 0.5);
+}
+
+/* Explicit Light Override */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
