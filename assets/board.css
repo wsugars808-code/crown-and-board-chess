@@ -1,0 +1,561 @@
+/* ==========================================================================
+   ChessBoard Component & Board Themes
+   Pure Vanilla CSS — High-DPI, Zero Layout Shift, Touch & Desktop Optimized
+   ========================================================================== */
+
+.chess-board {
+  --board-light: #eeeed2;
+  --board-dark: #769656;
+  --board-coord-on-light: #5c7840;
+  --board-coord-on-dark: #f2f2dc;
+  --board-frame-border: rgba(15, 23, 42, 0.16);
+  --board-frame-shadow:
+    0 12px 32px -8px rgba(15, 23, 42, 0.22),
+    0 4px 12px -4px rgba(15, 23, 42, 0.12);
+  --board-last-move-light: rgba(247, 212, 76, 0.48);
+  --board-last-move-dark: rgba(245, 206, 62, 0.52);
+  --board-selected-light: rgba(250, 218, 86, 0.68);
+  --board-selected-dark: rgba(246, 210, 68, 0.7);
+  --board-hint-square: rgba(14, 165, 233, 0.28);
+  --board-hint-arrow: rgba(14, 165, 233, 0.88);
+  --board-hint-arrow-stroke: rgba(12, 74, 110, 0.45);
+  --board-legal-dot: rgba(15, 23, 42, 0.24);
+  --board-legal-ring: rgba(15, 23, 42, 0.28);
+  --board-hover-ring: rgba(255, 255, 255, 0.72);
+  --board-legal-hover-bg: rgba(15, 23, 42, 0.16);
+  --board-radius: 10px;
+
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: visible;
+  box-sizing: border-box;
+  border-radius: var(--board-radius);
+  box-shadow: var(--board-frame-shadow);
+}
+
+.chess-board.is-dragging {
+  cursor: grabbing;
+}
+
+.chess-board.is-noninteractive {
+  cursor: default;
+}
+
+.chess-board [hidden] {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   4 Curated Board Themes
+   -------------------------------------------------------------------------- */
+
+.chess-board[data-board-theme='green'] {
+  --board-light: #eeeed2;
+  --board-dark: #769656;
+  --board-coord-on-light: #5c7840;
+  --board-coord-on-dark: #f2f2dc;
+  --board-hint-square: rgba(14, 165, 233, 0.28);
+  --board-hint-arrow: rgba(14, 165, 233, 0.88);
+  --board-hint-arrow-stroke: rgba(12, 74, 110, 0.48);
+}
+
+.chess-board[data-board-theme='wood'] {
+  --board-light: #f0d9b5;
+  --board-dark: #b58863;
+  --board-coord-on-light: #8d6341;
+  --board-coord-on-dark: #f5e5ca;
+  --board-last-move-light: rgba(245, 198, 58, 0.44);
+  --board-last-move-dark: rgba(245, 200, 58, 0.46);
+  --board-hint-square: rgba(16, 185, 129, 0.3);
+  --board-hint-arrow: rgba(16, 185, 129, 0.9);
+  --board-hint-arrow-stroke: rgba(6, 78, 59, 0.48);
+}
+
+.chess-board[data-board-theme='slate'] {
+  --board-light: #dee3e6;
+  --board-dark: #6f8ba4;
+  --board-coord-on-light: #4f6a82;
+  --board-coord-on-dark: #edf2f5;
+  --board-hint-square: rgba(16, 185, 129, 0.3);
+  --board-hint-arrow: rgba(16, 185, 129, 0.9);
+  --board-hint-arrow-stroke: rgba(6, 78, 59, 0.46);
+}
+
+.chess-board[data-board-theme='charcoal'] {
+  --board-light: #d4d0c8;
+  --board-dark: #5c6168;
+  --board-coord-on-light: #444950;
+  --board-coord-on-dark: #e6e3dc;
+  --board-legal-dot: rgba(15, 23, 42, 0.28);
+  --board-legal-ring: rgba(15, 23, 42, 0.32);
+  --board-hint-square: rgba(20, 184, 166, 0.3);
+  --board-hint-arrow: rgba(20, 184, 166, 0.92);
+  --board-hint-arrow-stroke: rgba(17, 94, 89, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   Inner Clipped Board Surface
+   -------------------------------------------------------------------------- */
+
+.chess-board-surface {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--board-radius);
+  overflow: hidden;
+  border: 1px solid var(--board-frame-border);
+  box-sizing: border-box;
+  container-type: inline-size;
+  background-color: var(--board-dark);
+}
+
+/* --------------------------------------------------------------------------
+   8x8 Squares Grid
+   -------------------------------------------------------------------------- */
+
+.chess-squares-grid {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  grid-template-rows: repeat(8, 1fr);
+  width: 100%;
+  height: 100%;
+}
+
+.chess-square {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.chess-square.is-light {
+  background-color: var(--board-light);
+}
+
+.chess-square.is-dark {
+  background-color: var(--board-dark);
+}
+
+/* Subtle tactile woodgrain texture for Warm Walnut Wood theme */
+.chess-board[data-board-theme='wood'] .chess-square.is-light {
+  background-image:
+    repeating-linear-gradient(
+      92deg,
+      rgba(160, 112, 68, 0.045) 0px,
+      rgba(160, 112, 68, 0.045) 3px,
+      transparent 3px,
+      transparent 10px
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.14) 0%,
+      rgba(160, 108, 60, 0.05) 100%
+    );
+}
+
+.chess-board[data-board-theme='wood'] .chess-square.is-dark {
+  background-image:
+    repeating-linear-gradient(
+      88deg,
+      rgba(68, 38, 16, 0.08) 0px,
+      rgba(68, 38, 16, 0.08) 2px,
+      transparent 2px,
+      transparent 9px
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 232, 200, 0.06) 0%,
+      rgba(56, 32, 14, 0.1) 100%
+    );
+}
+
+.chess-square.has-movable-piece {
+  cursor: grab;
+}
+
+.chess-board.is-dragging .chess-square.has-movable-piece {
+  cursor: grabbing;
+}
+
+/* Overlay highlights via ::before so woodgrain & base color stay crisp */
+.chess-square::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-color: transparent;
+  transition: background-color 120ms ease;
+}
+
+.chess-square.is-last-move.is-light::before {
+  background-color: var(--board-last-move-light);
+}
+
+.chess-square.is-last-move.is-dark::before {
+  background-color: var(--board-last-move-dark);
+}
+
+.chess-square.is-hint-square::before {
+  background-color: var(--board-hint-square);
+}
+
+.chess-square.is-selected.is-light::before {
+  background-color: var(--board-selected-light);
+}
+
+.chess-square.is-selected.is-dark::before {
+  background-color: var(--board-selected-dark);
+}
+
+.chess-square.is-selected {
+  box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45);
+}
+
+.chess-square.is-drag-hover {
+  box-shadow: inset 0 0 0 3px var(--board-hover-ring);
+}
+
+.chess-square.is-legal-hover::before {
+  background-color: var(--board-legal-hover-bg);
+}
+
+/* --------------------------------------------------------------------------
+   King-in-Check Radial Crimson Pulse Glow
+   -------------------------------------------------------------------------- */
+
+.chess-check-glow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    rgba(239, 68, 68, 0.94) 0%,
+    rgba(220, 38, 38, 0.74) 46%,
+    rgba(185, 28, 28, 0.22) 72%,
+    rgba(185, 28, 28, 0) 88%
+  );
+  animation: chessCheckPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes chessCheckPulse {
+  0%,
+  100% {
+    opacity: 0.96;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.72;
+    transform: scale(1.06);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Legal Move Destination Indicators
+   -------------------------------------------------------------------------- */
+
+.chess-legal-dot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28%;
+  height: 28%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background-color: var(--board-legal-dot);
+  pointer-events: none;
+  transition: transform 110ms ease, background-color 110ms ease;
+}
+
+.chess-square.is-legal-hover .chess-legal-dot {
+  transform: translate(-50%, -50%) scale(1.22);
+}
+
+/* Crisp corner-framing capture indicator that remains clearly visible around any piece */
+.chess-legal-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    transparent 0%,
+    transparent 64%,
+    var(--board-legal-ring) 66%,
+    var(--board-legal-ring) 100%
+  );
+}
+
+.chess-square.is-legal-hover .chess-legal-ring {
+  background: radial-gradient(
+    circle at center,
+    transparent 0%,
+    transparent 58%,
+    rgba(15, 23, 42, 0.36) 60%,
+    rgba(15, 23, 42, 0.36) 100%
+  );
+}
+
+/* --------------------------------------------------------------------------
+   Board Coordinates (a-h, 1-8)
+   -------------------------------------------------------------------------- */
+
+.chess-coord {
+  position: absolute;
+  z-index: 1;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  font-size: clamp(9px, 2.25cqi, 13px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.chess-square.is-light .chess-coord {
+  color: var(--board-coord-on-light);
+}
+
+.chess-square.is-dark .chess-coord {
+  color: var(--board-coord-on-dark);
+}
+
+.chess-coord-rank {
+  top: 5%;
+  left: 6%;
+}
+
+.chess-coord-file {
+  right: 6%;
+  bottom: 4%;
+}
+
+/* --------------------------------------------------------------------------
+   Animated Pieces Layer
+   -------------------------------------------------------------------------- */
+
+.chess-pieces-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.chess-piece-slot {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12.5%;
+  height: 12.5%;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  will-change: transform;
+  transition: transform 185ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chess-piece-slot.no-transition {
+  transition: none;
+}
+
+.chess-piece-slot.is-drag-origin {
+  opacity: 0;
+}
+
+.chess-piece-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  shape-rendering: geometricPrecision;
+}
+
+.chess-piece-slot .chess-piece-svg {
+  width: 88%;
+  height: 88%;
+}
+
+.chess-piece-svg[data-piece-color='w'] {
+  filter: drop-shadow(0 1.5px 1.8px rgba(0, 0, 0, 0.24));
+}
+
+.chess-piece-svg[data-piece-color='b'] {
+  filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.38))
+    drop-shadow(0 0 0.75px rgba(255, 255, 255, 0.26));
+}
+
+/* --------------------------------------------------------------------------
+   Floating Dragged Piece
+   -------------------------------------------------------------------------- */
+
+.chess-drag-floating {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 12.5%;
+  height: 12.5%;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 15;
+  will-change: transform;
+}
+
+.chess-drag-floating .chess-piece-svg {
+  width: 94%;
+  height: 94%;
+  filter: drop-shadow(0 10px 14px rgba(0, 0, 0, 0.36));
+}
+
+/* --------------------------------------------------------------------------
+   Hint Arrow SVG Overlay
+   -------------------------------------------------------------------------- */
+
+.chess-hint-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+.chess-hint-arrow {
+  fill: var(--board-hint-arrow);
+  stroke: var(--board-hint-arrow-stroke);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 5px rgba(15, 23, 42, 0.28));
+  animation: chessHintFadeIn 160ms ease-out;
+}
+
+@keyframes chessHintFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Inline Pawn Promotion Picker
+   -------------------------------------------------------------------------- */
+
+.chess-promotion-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  border-radius: var(--board-radius);
+  background-color: rgba(15, 23, 42, 0.36);
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+  cursor: pointer;
+}
+
+.chess-promotion-menu {
+  position: absolute;
+  width: 12.5%;
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow:
+    0 16px 36px rgba(15, 23, 42, 0.42),
+    0 0 0 1px rgba(15, 23, 42, 0.14);
+  animation: chessPromoPop 130ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.chess-promotion-menu.expand-down {
+  transform-origin: top center;
+}
+
+.chess-promotion-menu.expand-up {
+  transform-origin: bottom center;
+}
+
+@keyframes chessPromoPop {
+  from {
+    opacity: 0;
+    transform: scaleY(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+.chess-promotion-option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  padding: 8%;
+  margin: 0;
+  border: 0;
+  background-color: #fbfbf9;
+  cursor: pointer;
+  transition: background-color 110ms ease, transform 110ms ease;
+}
+
+.chess-promotion-option + .chess-promotion-option {
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+}
+
+.chess-promotion-option:hover,
+.chess-promotion-option:focus-visible {
+  background-color: #fef08a;
+  outline: none;
+}
+
+.chess-promotion-option:active {
+  background-color: #fde047;
+  transform: scale(0.95);
+}
+
+/* --------------------------------------------------------------------------
+   Reduced Motion Preference
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .chess-piece-slot,
+  .chess-square::before,
+  .chess-legal-dot,
+  .chess-promotion-menu,
+  .chess-promotion-option {
+    transition: none;
+    animation: none;
+  }
+
+  .chess-check-glow,
+  .chess-hint-arrow {
+    animation: none;
+  }
+}

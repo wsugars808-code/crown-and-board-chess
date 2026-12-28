@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Crown &amp; Board Chess Icon">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#246a47" />
+      <stop offset="100%" stop-color="#133a27" />
+    </linearGradient>
+    <linearGradient id="piece" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fcfaf2" />
+      <stop offset="100%" stop-color="#e3d8bf" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5d17a" />
+      <stop offset="100%" stop-color="#c99332" />
+    </linearGradient>
+    <clipPath id="rounded">
+      <rect width="512" height="512" rx="112" ry="112" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#rounded)">
+    <rect width="512" height="512" fill="url(#bg)" />
+    <!-- Subtle chessboard quadrant sheen -->
+    <rect x="0" y="0" width="256" height="256" fill="#ffffff" fill-opacity="0.06" />
+    <rect x="256" y="256" width="256" height="256" fill="#ffffff" fill-opacity="0.06" />
+    <rect x="16" y="16" width="480" height="480" rx="98" ry="98" fill="none" stroke="#f5d17a" stroke-opacity="0.28" stroke-width="6" />
+  </g>
+
+  <!-- Subtle drop shadow under king piece -->
+  <ellipse cx="256" cy="414" rx="118" ry="20" fill="#091d13" fill-opacity="0.45" />
+
+  <!-- Cross finial -->
+  <rect x="244" y="72" width="24" height="62" rx="8" fill="url(#gold)" />
+  <rect x="224" y="90" width="64" height="22" rx="8" fill="url(#gold)" />
+
+  <!-- Crown head -->
+  <path
+    d="M174 178 C174 146 210 130 256 130 C302 130 338 146 338 178 C338 205 320 226 304 242 L208 242 C192 226 174 205 174 178 Z"
+    fill="url(#piece)"
+  />
+  <!-- Crown gold band -->
+  <rect x="196" y="232" width="120" height="22" rx="11" fill="url(#gold)" />
+
+  <!-- King stem / waist -->
+  <path
+    d="M210 254 L302 254 C308 292 322 324 344 348 L168 348 C190 324 204 292 210 254 Z"
+    fill="url(#piece)"
+  />
+
+  <!-- Collar ring -->
+  <rect x="156" y="344" width="200" height="22" rx="11" fill="url(#gold)" />
+
+  <!-- Base plinth -->
+  <path
+    d="M142 366 L370 366 C380 366 388 374 388 384 L388 398 C388 408 380 416 370 416 L142 416 C132 416 124 408 124 398 L124 384 C124 374 132 366 142 366 Z"
+    fill="url(#piece)"
+  />
+</svg>
